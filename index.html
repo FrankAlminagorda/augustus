@@ -3,84 +3,358 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AUGUSTUS</title>
+  <title>AUGUSTUS | Crónica Jurídica, Tránsito y Derecho Civil</title>
   <style>
+    :root {
+      --bg: #0c0d10;
+      --card: #14161b;
+      --border: #262932;
+      --text: #e6e8ee;
+      --muted: #9499a6;
+      --accent: #c8a96e;
+    }
+
+    * { box-sizing: border-box; }
+
     body {
-      background-color: #0d0d0d;
-      color: #e5e5e5;
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      max-width: 800px;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      max-width: 860px;
       margin: 0 auto;
-      padding: 40px 20px;
-      line-height: 1.6;
+      padding: 40px 20px 70px;
+      line-height: 1.65;
     }
+
     header {
-      border-bottom: 1px solid #333;
-      padding-bottom: 20px;
-      margin-bottom: 30px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 24px;
+      margin-bottom: 36px;
     }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--accent);
+      border: 1px solid rgba(200, 169, 110, 0.35);
+      padding: 4px 10px;
+      border-radius: 4px;
+      margin-bottom: 12px;
+    }
+
     h1 {
       margin: 0;
-      letter-spacing: 3px;
-      font-size: 2.2rem;
+      font-size: 2.3rem;
+      letter-spacing: 4px;
+      font-weight: 700;
       color: #ffffff;
     }
+
+    .subtitle {
+      color: var(--muted);
+      margin: 8px 0 20px;
+      font-size: 1rem;
+    }
+
     nav {
-      margin-top: 15px;
+      display: flex;
+      gap: 22px;
+      flex-wrap: wrap;
     }
+
     nav a {
-      color: #aaa;
+      color: var(--text);
       text-decoration: none;
-      margin-right: 20px;
       font-size: 0.9rem;
-      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      padding-bottom: 4px;
+      border-bottom: 2px solid transparent;
     }
+
     nav a:hover {
-      color: #fff;
+      border-bottom-color: var(--accent);
+      color: var(--accent);
     }
-    article {
-      margin-bottom: 35px;
-      padding-bottom: 20px;
-      border-bottom: 1px solid #1f1f1f;
+
+    section {
+      margin-bottom: 48px;
     }
+
     h2 {
-      color: #fff;
-      margin-bottom: 8px;
+      font-size: 1.25rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #ffffff;
+      margin-bottom: 16px;
     }
-    .meta {
+
+    .filters {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
+
+    .filter-btn {
+      background: var(--card);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 7px 14px;
+      border-radius: 6px;
+      cursor: pointer;
       font-size: 0.85rem;
-      color: #777;
+      transition: 0.2s;
     }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      color: var(--bg);
+      background: var(--accent);
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+
+    .case-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 22px;
+      margin-bottom: 18px;
+    }
+
+    .case-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .case-card h3 {
+      margin: 8px 0 10px;
+      font-size: 1.15rem;
+      color: #ffffff;
+    }
+
+    .case-card p {
+      margin: 0 0 14px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .case-law {
+      font-size: 0.85rem;
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.03);
+      padding: 10px 12px;
+      border-left: 3px solid var(--accent);
+      border-radius: 4px;
+    }
+
+    .virtual-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 26px;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+
+    textarea {
+      min-height: 100px;
+      resize: vertical;
+    }
+
+    .btn-submit {
+      background: var(--accent);
+      color: var(--bg);
+      border: none;
+      padding: 12px 20px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      width: 100%;
+      margin-top: 6px;
+    }
+
+    .btn-submit:hover {
+      opacity: 0.9;
+    }
+
+    .status-msg {
+      margin-top: 14px;
+      font-size: 0.9rem;
+      color: var(--accent);
+      display: none;
+    }
+
     footer {
-      margin-top: 50px;
+      border-top: 1px solid var(--border);
+      padding-top: 20px;
       font-size: 0.85rem;
-      color: #666;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
     }
   </style>
 </head>
 <body>
 
   <header>
+    <span class="badge">Crónica Jurídica &bull; Sede Virtual</span>
     <h1>AUGUSTUS</h1>
-    <p>Archivo, investigaciones y proyectos.</p>
+    <p class="subtitle">Narrativa de casos reales, derecho de tránsito, responsabilidad civil y análisis legal en formato podcast.</p>
     <nav>
-      <a href="#">Inicio</a>
-      <a href="#">Proyectos</a>
-      <a href="#">Archivo</a>
+      <a href="#casos">Expedientes y Episodios</a>
+      <a href="#podcast">El Formato</a>
+      <a href="#sede-virtual">Consulta Virtual</a>
     </nav>
   </header>
 
   <main>
-    <article>
-      <h2>Primer registro en Augustus</h2>
-      <p class="meta">Diciembre 2026</p>
-      <p>Página en construcción. Aquí iré publicando nuevo contenido próximamente.</p>
-    </article>
+    <section id="casos">
+      <h2>Casos y Episodios</h2>
+      <div class="filters">
+        <button class="filter-btn active" onclick="filtrar('todos', this)">Todos</button>
+        <button class="filter-btn" onclick="filtrar('transito', this)">Tránsito</button>
+        <button class="filter-btn" onclick="filtrar('civil', this)">Derecho Civil</button>
+      </div>
+
+      <article class="case-card" data-cat="transito">
+        <div class="case-meta">
+          <span>Episodio 01 &bull; Tránsito y Penal</span>
+          <span>Relato Jurídico</span>
+        </div>
+        <h3>Del accidente culposo al dolo eventual en carretera</h3>
+        <p>Crónica de un siniestro vial: cómo se reconstruyen los hechos desde el atestado policial, la pericia de daños y la línea que separa la imprudencia del dolo en la conducción.</p>
+        <div class="case-law"><strong>Marco jurídico:</strong> Art. 111 del Código Penal, Reglamento Nacional de Tránsito (D.S. N.° 016-2009-MTC) y reparación civil.</div>
+      </article>
+
+      <article class="case-card" data-cat="civil">
+        <div class="case-meta">
+          <span>Episodio 02 &bull; Responsabilidad Civil</span>
+          <span>Relato Jurídico</span>
+        </div>
+        <h3>¿Quién responde cuando un tercero conduce el vehículo?</h3>
+        <p>Análisis narrado sobre la responsabilidad solidaria entre el conductor y el propietario registral frente a daños materiales y daño moral tras una colisión urbana.</p>
+        <div class="case-law"><strong>Marco jurídico:</strong> Arts. 1969, 1970 y 1981 del Código Civil; Art. 29 de la Ley General de Transporte (Ley N.° 27181).</div>
+      </article>
+
+      <article class="case-card" data-cat="transito">
+        <div class="case-meta">
+          <span>Episodio 03 &bull; Tránsito y Administrativo</span>
+          <span>Relato Jurídico</span>
+        </div>
+        <h3>Papeletas de tránsito, vicios de notificación y prescripción</h3>
+        <p>Historia de un procedimiento sancionador mal tramitado: cómo detectar defectos en la papeleta, plazos de caducidad y defensa administrativa en sede virtual.</p>
+        <div class="case-law"><strong>Marco jurídico:</strong> TUO de la Ley N.° 27444 (LPAG) y Reglamento del Procedimiento Administrativo Sancionador Especial (D.S. N.° 004-2020-MTC).</div>
+      </article>
+    </section>
+
+    <section id="podcast">
+      <h2>Sobre el Proyecto</h2>
+      <div class="case-card">
+        <p><strong>Narrativa con rigor legal:</strong> Cada caso se cuenta como una historia real —con contexto, protagonistas y punto de quiebre— pero aterrizado a la norma, la prueba y las consecuencias jurídicas en el Perú.</p>
+        <p style="margin-bottom:0;"><strong>Sede 100% Virtual:</strong> Tanto los episodios como la recepción de consultas y revisión preliminar de casos se gestionan de forma digital.</p>
+      </div>
+    </section>
+
+    <section id="sede-virtual">
+      <h2>Enviar un Caso o Consulta</h2>
+      <div class="virtual-box">
+        <form onsubmit="enviarConsulta(event)">
+          <div class="form-group">
+            <label for="nombre">Nombre o seudónimo</label>
+            <input type="text" id="nombre" placeholder="Ej. Luis R." required>
+          </div>
+
+          <div class="form-group">
+            <label for="materia">Área del caso</label>
+            <select id="materia">
+              <option value="Tránsito / Siniestro Vial">Tránsito / Siniestro Vial</option>
+              <option value="Papeletas / Administrativo">Papeletas / Administrativo</option>
+              <option value="Responsabilidad Civil / Daños">Responsabilidad Civil / Daños</option>
+              <option value="Otro tema Civil">Otro tema Civil</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="resumen">Cuéntame qué pasó</label>
+            <textarea id="resumen" placeholder="Resume los hechos del caso o la duda que tienes..." required></textarea>
+          </div>
+
+          <button type="submit" class="btn-submit">Preparar ficha para envío</button>
+          <p class="status-msg" id="statusMsg"></p>
+        </form>
+      </div>
+    </section>
   </main>
 
   <footer>
-    © 2026 Augustus
+    <span>© 2026 AUGUSTUS — Crónica Jurídica</span>
+    <span>Sede Virtual &bull; Perú</span>
   </footer>
+
+  <script>
+    function filtrar(categoria, boton) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      boton.classList.add('active');
+
+      document.querySelectorAll('.case-card[data-cat]').forEach(card => {
+        if (categoria === 'todos' || card.dataset.cat === categoria) {
+          card.style.display = 'block';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+
+    function enviarConsulta(e) {
+      e.preventDefault();
+      const nombre = document.getElementById('nombre').value;
+      const materia = document.getElementById('materia').value;
+      const resumen = document.getElementById('resumen').value;
+
+      const texto = `Consulta Sede Virtual - AUGUSTUS%0A` +
+                    `Remitente: ${encodeURIComponent(nombre)}%0A` +
+                    `Área: ${encodeURIComponent(materia)}%0A` +
+                    `Relato: ${encodeURIComponent(resumen)}`;
+
+      const msg = document.getElementById('statusMsg');
+      msg.style.display = 'block';
+      msg.innerHTML = `Ficha generada. <a href="mailto:tu-correo@ejemplo.com?subject=Caso%20Augustus%20-%20${encodeURIComponent(materia)}&body=${texto}" style="color:#fff; text-decoration:underline;">Haz clic aquí para enviarla por correo</a>.`;
+    }
+  </script>
 
 </body>
 </html>
